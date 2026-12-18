@@ -169,7 +169,10 @@ class RecorderRTM(object):
           path = fn
           break
 
-    if (path and  self.__keep(fullname, path)):
+    # if (path and  self.__keep(fullname, path)):
+    #   self.__report(fullname, path)
+    
+    if (path and self.__keep(fullname, path) and self._is_declared_import(fullname)):
       self.__report(fullname, path)
 
     return result
